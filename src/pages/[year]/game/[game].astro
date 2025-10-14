@@ -25,7 +25,7 @@ export async function getStaticPaths() {
 const { gameStats } = Astro.props as { gameStats: GameStats };
 ---
 
-<h1 class="text-lg text-gray-800 font-medium relative">
+<h1 class="relative text-lg font-medium text-gray-800">
   {gameStats.fullName}
 </h1>
 <div

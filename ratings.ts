@@ -53,10 +53,11 @@ export default function computeScenarioRating(json: {
     json.items.filter((i) => i.homeWinPercentage >= 0.5).length /
     json.items.length;
 
-  const share_4th = json.items.filter(
-    (i, index) =>
-      index > json?.items.length * 0.75 && i.homeWinPercentage >= 0.5,
-  ).length / json.items.length;
+  const share_4th =
+    json.items.filter(
+      (i, index) =>
+        index > json?.items.length * 0.75 && i.homeWinPercentage >= 0.5,
+    ).length / json.items.length;
 
   const scenarioData = {
     maxWinProbability,
@@ -71,13 +72,14 @@ export default function computeScenarioRating(json: {
   let scenarioRating = 0;
   const gapProbability = Math.abs(maxWinProbability - minWinProbability);
   // try to rate the scenario
-  scenarioRating += gapProbability > 0.95
-    ? 3
-    : gapProbability > 0.9
-    ? 2
-    : gapProbability > 0.7
-    ? 1
-    : 0;
+  scenarioRating +=
+    gapProbability > 0.95
+      ? 3
+      : gapProbability > 0.9
+        ? 2
+        : gapProbability > 0.7
+          ? 1
+          : 0;
   // scenarioRating += inversionOfLead > 10 ? 5 : inversionOfLead > 5 ? 2 : 0;
   scenarioRating += shareOfLead > 0.4 && shareOfLead < 0.6 ? 1 : 0;
 
@@ -109,10 +111,10 @@ export default function computeScenarioRating(json: {
 export function computeOffensiveRating(gameStats: GameStats): number {
   if (!gameStats.offense) return 0;
   let offensiveRating = 0;
-  const explosiveRate = gameStats.offense.offensiveExplosivePlays /
-    gameStats.offense.totalPlays;
-  const bigPlayRate = gameStats.offense.offensiveBigPlays /
-    gameStats.offense.totalPlays;
+  const explosiveRate =
+    gameStats.offense.offensiveExplosivePlays / gameStats.offense.totalPlays;
+  const bigPlayRate =
+    gameStats.offense.offensiveBigPlays / gameStats.offense.totalPlays;
   // offensiveRating += gameStats.offense.offensiveBigPlays > 9
   //   ? 2
   //   : gameStats.offense.offensiveBigPlays > 4
@@ -121,18 +123,20 @@ export function computeOffensiveRating(gameStats: GameStats): number {
   // offensiveRating += gameStats.offense.offensiveExplosivePlays;
   offensiveRating += explosiveRate > 3 ? 1 : 0;
   offensiveRating += bigPlayRate > 10 ? 1 : 0;
-  offensiveRating += gameStats.offense.totalPoints > 75
-    ? 3
-    : gameStats.offense.totalPoints > 60
-    ? 2
-    : gameStats.offense.totalPoints > 50
-    ? 1
-    : 0;
-  offensiveRating += gameStats.offense.totalYards > 1000
-    ? 2
-    : gameStats.offense.totalYards > 800
-    ? 1
-    : 0;
+  offensiveRating +=
+    gameStats.offense.totalPoints > 75
+      ? 3
+      : gameStats.offense.totalPoints > 60
+        ? 2
+        : gameStats.offense.totalPoints > 50
+          ? 1
+          : 0;
+  offensiveRating +=
+    gameStats.offense.totalYards > 1000
+      ? 2
+      : gameStats.offense.totalYards > 800
+        ? 1
+        : 0;
   // offensiveRating += gameStats.offense.totalPassYardsPerAttempt >= 15
   // ? 2
   // : gameStats.offense.totalPassYardsPerAttempt >= 8
@@ -143,21 +147,24 @@ export function computeOffensiveRating(gameStats: GameStats): number {
   // : gameStats.offense.totalPassYardsPerAttempt >= 4
   // ? 1
   // : 0;
-  offensiveRating += gameStats.offense.totalYardsPerAttempt >= 6
-    ? 3
-    : gameStats.offense.totalYardsPerAttempt >= 5
-    ? 1
-    : 0;
-  offensiveRating += gameStats.offense.homeQBR > 120
-    ? 1
-    : gameStats.offense.homeQBR > 100
-    ? 0.5
-    : 0;
-  offensiveRating += gameStats.offense.awayQBR > 120
-    ? 1
-    : gameStats.offense.homeQBR > 100
-    ? 0.5
-    : 0;
+  offensiveRating +=
+    gameStats.offense.totalYardsPerAttempt >= 6
+      ? 3
+      : gameStats.offense.totalYardsPerAttempt >= 5
+        ? 1
+        : 0;
+  offensiveRating +=
+    gameStats.offense.homeQBR > 120
+      ? 1
+      : gameStats.offense.homeQBR > 100
+        ? 0.5
+        : 0;
+  offensiveRating +=
+    gameStats.offense.awayQBR > 120
+      ? 1
+      : gameStats.offense.homeQBR > 100
+        ? 0.5
+        : 0;
 
   return offensiveRating;
 }
